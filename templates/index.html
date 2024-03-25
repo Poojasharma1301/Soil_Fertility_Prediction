@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soil Fertility Prediction</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+
+<body>
+    <h1>Soil Fertility Prediction</h1>
+    <form action="/predict" method="post">
+
+        <label for="PH">PH:</label>
+        <input type="text" id="PH" name="PH" placeholder="Enter PH value" required>
+
+
+        <label for="EC">EC:</label>
+        <input type="text" id="EC" name="EC" placeholder="Enter EC value" required>
+
+        <label for="Organinc_Carbon">Organinc Carbon:</label>
+        <input type="text" id="Organinc_Carbon" name="Organinc_Carbon" placeholder="Enter Organinc Carbon value" required>
+
+        <label for="PHOSPHOROUS">Phosphorous:</label>
+        <input type="text" id="PHOSPHOROUS" name="PHOSPHOROUS" placeholder="Enter Phosphorous value" required>
+
+        <label for="POTASH">Potash:</label>
+        <input type="text" id="POTASH" name="POTASH" placeholder="Enter Potash value" required>
+
+        <label for="CALCIUM_CARBONATE">Calcium Carbonate:</label>
+        <input type="text" id="CALCIUM_CARBONATE" name="CALCIUM_CARBONATE" placeholder="Enter Calcium Carbonate value" required>
+
+        <label for="FERROUS">Ferrous:</label>
+        <input type="text" id="FERROUS" name="FERROUS" placeholder="Enter Ferrous value" required>
+
+        <label for="MANAGESE">Managese:</label>
+        <input type="text" id="MANAGESE" name="MANAGESE" placeholder="Enter Managese value" required>
+
+        <label for="ZINK">Zink:</label>
+        <input type="text" id="ZINK" name="ZINK" placeholder="Enter Zink value" required>
+
+        <label for="COPPER">Copper:</label>
+        <input type="text" id="COPPER" name="COPPER" placeholder="Enter Copper value" required>
+
+        <button type="submit" id="submitButton">Predict</button>
+    </form>
+    {% if prediction_text %}
+    <div class="output">
+        <p>{{ prediction_text }}</p>
+    </div>
+    {% endif %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #93a4af;
+            background-image: url('https://w0.peakpx.com/wallpaper/277/905/HD-wallpaper-pastel-spring-abstract-aquarelle-beautiful-color-light-nature-simple-soft.jpg');
+            /* Background color */
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .output {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #c6cccc;
+            /* Form background color */
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button[type="submit"] {
+            background-color: #4fcaba;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: block;
+            margin: 0 auto;
+            /* Center the button */
+        }
+
+        button[type="submit"]:hover {
+            background-color: #4fcaba;
+        }
+
+    
+
+        /* Animation for button */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        button[type="submit"] {
+            animation: pulse 1s infinite;
+        }
+    </style>
+
+    <script>
+
+        document.getElementById("attackForm").addEventListener("submit", function (event) {
+            event.preventDefault(); // Prevent form submission
+
+            // Check if all fields are filled
+            var isValid = true;
+            var inputs = document.querySelectorAll('input, select');
+            for (var i = 0; i < inputs.length; i++) {
+                if (!inputs[i].value) {
+                    isValid = false;
+                    break;
+                }
+            }
+
+            if (isValid) {
+                var formData = new FormData(this);
+
+                // Send a POST request to the server with form data
+                fetch("/predict", {
+                    method: "POST",
+                    body: formData
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById("predictionResult").innerHTML = "Predicted Attack Category: " + data.predicted_attack_category;
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                    });
+            } else {
+                alert("Please fill in all fields before submitting.");
+            }
+        });
+    </script>
+</body>
+
+</html>
